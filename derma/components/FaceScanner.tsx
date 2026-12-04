@@ -88,7 +88,6 @@ export function FaceScanner({
     let cancelled = false;
     renderDiagnosticOverlay(canvas, activePreviewUrl, overlayMode).catch(() => {
       if (!cancelled) {
-        // Fallback silently if image fails to draw
       }
     });
     return () => {
@@ -110,14 +109,22 @@ export function FaceScanner({
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: "user",
-          width: { ideal: 1080 },
-          height: { ideal: 1080 },
-        },
-        audio: false,
-      });
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "user",
+            width: { ideal: 1080 },
+            height: { ideal: 1080 },
+          },
+          audio: false,
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+      }
       streamRef.current = stream;
       setCameraActive(true);
     } catch {
@@ -209,7 +216,6 @@ export function FaceScanner({
 
   return (
     <div className="space-y-6">
-      {/* Header row */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-neutral-200">
         <div>
           <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
@@ -224,12 +230,12 @@ export function FaceScanner({
             phototype directly in-browser before clinical synthesis.
           </p>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           {telemetry && (
             <button
               type="button"
               onClick={clearScan}
-              className="px-3 py-2 text-xs font-medium rounded-md border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+              className="min-h-[38px] px-3 py-2 text-xs font-medium rounded-md border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
             >
               Reset Scan
             </button>
@@ -237,7 +243,7 @@ export function FaceScanner({
           <button
             type="button"
             onClick={onNext}
-            className="px-4 py-2 text-xs font-medium rounded-md bg-neutral-900 text-white hover:bg-neutral-800 inline-flex items-center gap-1.5"
+            className="min-h-[38px] px-4 py-2 text-xs font-medium rounded-md bg-neutral-900 text-white hover:bg-neutral-800 inline-flex items-center gap-1.5"
           >
             <span>{telemetry ? "Continue to Intake" : "Skip Scan & Describe"}</span>
             <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -245,11 +251,8 @@ export function FaceScanner({
         </div>
       </div>
 
-      {/* Main Scanner Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Capture & Preview Viewport */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Angle Selector */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {ANGLE_SLOTS.map((slot) => {
@@ -298,7 +301,6 @@ export function FaceScanner({
             )}
           </div>
 
-          {/* Viewport */}
           <div
             className="relative border border-neutral-200 rounded-lg bg-neutral-50 overflow-hidden min-h-[360px] flex flex-col items-center justify-center p-4"
             onDragOver={(e) => e.preventDefault()}
@@ -309,7 +311,7 @@ export function FaceScanner({
           >
             {cameraActive ? (
               <div className="relative w-full flex flex-col items-center">
-                <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-md overflow-hidden bg-neutral-900 border border-neutral-300">
+                <div className="relative w-full max-w-[380px] aspect-[3/4] sm:aspect-[4/5] rounded-md overflow-hidden bg-neutral-900 border border-neutral-300">
                   <video
                     ref={videoRef}
                     playsInline
@@ -317,7 +319,6 @@ export function FaceScanner({
                     autoPlay
                     className="w-full h-full object-cover scale-x-[-1]"
                   />
-                  {/* Minimal Clinical Reticle Overlay */}
                   <svg
                     viewBox="0 0 320 400"
                     className="absolute inset-0 w-full h-full pointer-events-none"
@@ -372,7 +373,7 @@ export function FaceScanner({
               <div className="w-full flex flex-col items-center">
                 <canvas
                   ref={previewCanvasRef}
-                  className="max-w-full max-h-[380px] rounded border border-neutral-200 bg-white"
+                  className="w-full max-w-[420px] h-auto max-h-[380px] object-contain rounded border border-neutral-200 bg-white"
                 />
                 <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
                   <button
@@ -433,7 +434,7 @@ export function FaceScanner({
 
             {(analyzing || generatingRx) && (
               <div className="absolute inset-0 bg-white/85 backdrop-blur-[1px] flex items-center justify-center">
-                <div className="border border-neutral-300 bg-white px-4 py-2.5 rounded-md text-xs font-mono text-neutral-800">
+                <div className="border border-neutral-300 bg-white px-4 py-2.5 rounded-md text-xs tabular-nums text-neutral-800">
                   {generatingRx
                     ? "GENERATING AUTHENTICATED RX & RECEIPT..."
                     : "EXTRACTING OPTICAL DERMAL TELEMETRY..."}
@@ -450,7 +451,6 @@ export function FaceScanner({
             />
           </div>
 
-          {/* Demo Clinical Profiles for instant walkthrough */}
           <div className="border border-neutral-200 rounded-lg p-4 bg-white">
             <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500 mb-2">
               Clinical Case Presets (Edit Intake or Generate Authenticated Rx)
@@ -491,7 +491,6 @@ export function FaceScanner({
           </div>
         </div>
 
-        {/* Right: Extracted Optical Telemetry Readout */}
         <div className="lg:col-span-5 space-y-4">
           <div className="border border-neutral-200 rounded-lg bg-white p-4 space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
@@ -506,7 +505,7 @@ export function FaceScanner({
                 </div>
               </div>
               {telemetry && (
-                <span className="font-mono text-[11px] px-2 py-1 rounded bg-neutral-100 border border-neutral-200 text-neutral-700">
+                <span className="tabular-nums text-[11px] px-2 py-1 rounded bg-neutral-100 border border-neutral-200 text-neutral-700">
                   Fitzpatrick ~{telemetry.estimatedFitzpatrick}
                 </span>
               )}
@@ -547,7 +546,7 @@ export function FaceScanner({
                         <span className="font-medium text-neutral-800">
                           {item.label}
                         </span>
-                        <span className="font-mono text-neutral-900 tabular-nums">
+                        <span className="tabular-nums text-neutral-900 tabular-nums">
                           {item.val}/100
                         </span>
                       </div>
@@ -569,7 +568,7 @@ export function FaceScanner({
                     <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                       Lighting / Exposure
                     </div>
-                    <div className="font-mono text-neutral-900 mt-0.5 capitalize">
+                    <div className="tabular-nums text-neutral-900 mt-0.5 capitalize">
                       {telemetry.lightingQuality} ({telemetry.ambientLuminance})
                     </div>
                   </div>
@@ -577,7 +576,7 @@ export function FaceScanner({
                     <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                       Sharpness / Skin ROI
                     </div>
-                    <div className="font-mono text-neutral-900 mt-0.5 tabular-nums">
+                    <div className="tabular-nums text-neutral-900 mt-0.5 tabular-nums">
                       {telemetry.sharpnessScore}% · {telemetry.skinCoveragePct}%
                     </div>
                   </div>
@@ -585,7 +584,7 @@ export function FaceScanner({
                     <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                       ITA° Colorimetry
                     </div>
-                    <div className="font-mono text-neutral-900 mt-0.5 tabular-nums">
+                    <div className="tabular-nums text-neutral-900 mt-0.5 tabular-nums">
                       {telemetry.itaAngleDeg}° (Est. Type {telemetry.estimatedFitzpatrick})
                     </div>
                   </div>
@@ -593,7 +592,7 @@ export function FaceScanner({
                     <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                       Resolution
                     </div>
-                    <div className="font-mono text-neutral-900 mt-0.5 tabular-nums">
+                    <div className="tabular-nums text-neutral-900 mt-0.5 tabular-nums">
                       {telemetry.imageWidth}×{telemetry.imageHeight}
                     </div>
                   </div>

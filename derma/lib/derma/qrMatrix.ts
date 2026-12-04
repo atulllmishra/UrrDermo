@@ -19,13 +19,11 @@ export function buildDeterministicQrMatrix(seedHex: string, size = 21): boolean[
   drawFinder(0, size - 7);
   drawFinder(size - 7, 0);
 
-  // Timing patterns
   for (let i = 8; i < size - 8; i++) {
     grid[6][i] = i % 2 === 0;
     grid[i][6] = i % 2 === 0;
   }
 
-  // Deterministic pseudo-random fill from verification hash
   const bytes: number[] = [];
   for (let i = 0; i < seedHex.length; i += 2) {
     const parsed = parseInt(seedHex.slice(i, i + 2), 16);

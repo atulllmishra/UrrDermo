@@ -128,14 +128,13 @@ export function ProgressTracker({
         </div>
       </div>
 
-      {/* Longitudinal Trend Chart */}
       <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-medium text-neutral-900">
             <TrendIcon className="w-4 h-4" />
             <span>Skin Health vs Erythema vs Barrier Trend</span>
           </div>
-          <div className="flex items-center gap-4 text-[11px] font-mono text-neutral-600">
+          <div className="flex items-center gap-4 text-[11px] tabular-nums text-neutral-600">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-0.5 bg-neutral-900 inline-block" /> Health
             </span>
@@ -161,7 +160,7 @@ export function ProgressTracker({
         ) : (
           <svg
             viewBox="0 0 600 150"
-            className="w-full h-40 bg-neutral-50/60 border border-neutral-200 rounded-md"
+            className="w-full h-auto max-h-44 bg-neutral-50/60 border border-neutral-200 rounded-md"
           >
             {[20, 47.5, 75, 102.5, 130].map((y) => (
               <line
@@ -215,7 +214,6 @@ export function ProgressTracker({
         )}
       </div>
 
-      {/* Quick Daily Check-In + History */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form
           onSubmit={handleSaveManual}
@@ -239,7 +237,7 @@ export function ProgressTracker({
               <div key={slider.label} className="space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-neutral-700">{slider.label}</span>
-                  <span className="font-mono text-neutral-900 tabular-nums">
+                  <span className="tabular-nums text-neutral-900 tabular-nums">
                     {slider.val}/100
                   </span>
                 </div>
@@ -263,7 +261,7 @@ export function ProgressTracker({
                 onChange={(e) =>
                   setLesionBand(e.target.value as LesionCountBand)
                 }
-                className="w-full rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-xs text-neutral-900"
+                className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900"
               >
                 <option value="0-5">0–5</option>
                 <option value="6-15">6–15</option>
@@ -302,13 +300,13 @@ export function ProgressTracker({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Observations (e.g., less jawline tenderness on Week 3 of Adapalene)..."
-              className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-2 rounded-md bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800"
+            className="w-full min-h-[38px] py-2 rounded-md bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800"
           >
             Append Check-In Entry
           </button>
@@ -334,11 +332,11 @@ export function ProgressTracker({
                       <span className="text-xs font-medium text-neutral-900">
                         {entry.primaryCondition}
                       </span>
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-200 text-neutral-700">
+                      <span className="tabular-nums text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-200 text-neutral-700">
                         {entry.rxId}
                       </span>
                     </div>
-                    <div className="font-mono text-[11px] text-neutral-500">
+                    <div className="tabular-nums text-[11px] text-neutral-500">
                       {new Date(entry.createdAt).toLocaleString()} · Health{" "}
                       {entry.overallSkinHealth}/100 · Erythema{" "}
                       {entry.erythemaIndex}/100 · Barrier{" "}

@@ -69,24 +69,23 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Lookup by Serial or Receipt ID */}
         <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-4">
           <h3 className="text-sm font-medium text-neutral-900">
             1. Lookup by Rx Serial or Receipt ID
           </h3>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               value={rxIdInput}
               onChange={(e) => setRxIdInput(e.target.value)}
               placeholder="RX-UD-2026-... or RCP-UD-2026-..."
-              className="flex-1 rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-neutral-900 focus:bg-white"
+              className="flex-1 rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900 focus:bg-white"
             />
             <button
               type="button"
               disabled={loading}
               onClick={() => verifyById()}
-              className="px-4 py-2 rounded-md bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800 disabled:opacity-50"
+              className="min-h-[38px] px-4 py-2 rounded-md bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800 disabled:opacity-50 shrink-0"
             >
               Authenticate
             </button>
@@ -107,7 +106,7 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                       setJsonPayload(JSON.stringify(rx, null, 2));
                       verifyById(rx.rxId);
                     }}
-                    className="px-2.5 py-1 rounded border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-[11px] font-mono text-neutral-800"
+                    className="px-2.5 py-1 rounded border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-[11px] tabular-nums text-neutral-800"
                   >
                     {rx.rxId} · {rx.receiptId}
                   </button>
@@ -117,7 +116,6 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
           )}
         </div>
 
-        {/* Offline / Tamper-Proof JSON Verification */}
         <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-3">
           <h3 className="text-sm font-medium text-neutral-900">
             2. Verify Exported Signed Rx JSON (Tamper Check)
@@ -127,13 +125,13 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
             value={jsonPayload}
             onChange={(e) => setJsonPayload(e.target.value)}
             placeholder='Paste exported {"rxId": "RX-UD-...", "verificationHash": "...", "hmacSignature": "..."} JSON...'
-            className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-[11px] font-mono text-neutral-900 focus:outline-none focus:border-neutral-900 focus:bg-white"
+            className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-base sm:text-[11px] text-neutral-900 focus:outline-none focus:border-neutral-900 focus:bg-white"
           />
           <button
             type="button"
             disabled={loading}
             onClick={verifyByJson}
-            className="px-4 py-2 rounded-md border border-neutral-900 bg-white text-neutral-900 text-xs font-medium hover:bg-neutral-900 hover:text-white transition-colors"
+            className="w-full sm:w-auto min-h-[38px] px-4 py-2 rounded-md border border-neutral-900 bg-white text-neutral-900 text-xs font-medium hover:bg-neutral-900 hover:text-white transition-colors"
           >
             Verify Cryptographic Digest
           </button>
@@ -150,7 +148,7 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                 <AlertIcon className="w-5 h-5 text-neutral-900 mt-0.5 shrink-0" />
               )}
               <div>
-                <div className="font-mono text-sm font-semibold text-neutral-900">
+                <div className="tabular-nums text-sm font-semibold text-neutral-900">
                   VERIFICATION RESULT: {result.status}
                 </div>
                 <p className="text-xs text-neutral-600 mt-0.5">
@@ -158,7 +156,7 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                 </p>
               </div>
             </div>
-            <span className="font-mono text-[11px] text-neutral-400 shrink-0">
+            <span className="tabular-nums text-[11px] text-neutral-400 shrink-0">
               {new Date(result.checkedAt).toLocaleTimeString()}
             </span>
           </div>
@@ -169,10 +167,10 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                 <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                   Rx, Receipt & Patient
                 </div>
-                <div className="font-mono text-neutral-900 mt-0.5">
+                <div className="tabular-nums text-neutral-900 mt-0.5">
                   {result.record.rxId}
                 </div>
-                <div className="font-mono text-[11px] text-neutral-600">
+                <div className="tabular-nums text-[11px] text-neutral-600">
                   Receipt: {result.record.receiptId}
                 </div>
                 <div className="text-neutral-800 font-medium mt-1">
@@ -188,7 +186,7 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                 </div>
                 <ul className="mt-1 space-y-0.5 text-neutral-800">
                   {result.record.items.map((item) => (
-                    <li key={item.id} className="font-mono text-[11px]">
+                    <li key={item.id} className="tabular-nums text-[11px]">
                       • {item.activeName} ({item.concentration})
                     </li>
                   ))}
@@ -198,10 +196,10 @@ export function VerifyRxPanel({ recentPrescriptions }: VerifyRxPanelProps) {
                 <div className="text-[10px] uppercase tracking-wider text-neutral-500">
                   Stamp & SHA-256 Digest
                 </div>
-                <div className="font-mono text-[10px] text-neutral-800 mt-0.5">
+                <div className="tabular-nums text-[10px] text-neutral-800 mt-0.5">
                   {result.record.stampCode}
                 </div>
-                <div className="font-mono text-[10px] break-all text-neutral-500 mt-1">
+                <div className="tabular-nums text-[10px] break-all text-neutral-500 mt-1">
                   {result.record.verificationHash}
                 </div>
               </div>

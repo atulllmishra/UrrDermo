@@ -4,7 +4,6 @@ import { VerificationResult, VerifiedPrescription } from "./types";
 const SIGNING_SECRET =
   process.env.DERMA_RX_SECRET || "urrdermo-clinical-verification-key-v1";
 
-// Persist across hot-reloads in Node runtime
 const globalForRegistry = globalThis as typeof globalThis & {
   __urrdermoRxRegistry?: Map<string, VerifiedPrescription>;
 };
@@ -95,7 +94,6 @@ export function verifyPrescriptionRecord(input: {
   if (input.record) {
     const candidate = input.record;
 
-    // If a face scan image is embedded, confirm it matches its signed SHA-256 digest
     if (
       candidate.scanRecord?.snapshotDataUrl &&
       candidate.scanRecord.scanImageSha256 &&

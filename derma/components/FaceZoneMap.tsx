@@ -113,14 +113,12 @@ export function FaceZoneMap({
           className="w-full max-w-[220px] h-auto select-none"
           aria-label="Interactive facial zone anatomy map"
         >
-          {/* Minimal outer head contour */}
           <path
             d="M 140 28 C 82 28 52 72 52 132 C 52 198 78 264 140 282 C 202 264 228 198 228 132 C 228 72 198 28 140 28 Z"
             fill="#ffffff"
             stroke="#d4d4d4"
             strokeWidth={1.2}
           />
-          {/* Brow & eye minimal reference lines */}
           <path
             d="M 86 112 Q 104 106 120 112 M 160 112 Q 176 106 194 112"
             fill="none"
@@ -130,7 +128,6 @@ export function FaceZoneMap({
           />
           <ellipse cx="103" cy="120" rx="13" ry="5" fill="none" stroke="#a3a3a3" strokeWidth={1} />
           <ellipse cx="177" cy="120" rx="13" ry="5" fill="none" stroke="#a3a3a3" strokeWidth={1} />
-          {/* Lip line */}
           <path
             d="M 122 218 Q 140 224 158 218"
             fill="none"
@@ -205,7 +202,7 @@ export function FaceZoneMap({
                 <span>{z.label}</span>
                 {metric && (
                   <span
-                    className={`font-mono text-[10px] ${
+                    className={`tabular-nums text-[10px] ${
                       active ? "text-neutral-300" : "text-neutral-400"
                     }`}
                   >
@@ -230,7 +227,7 @@ export function FaceZoneMap({
                   <span className="text-neutral-700 font-medium truncate pr-2">
                     {m.label}
                   </span>
-                  <span className="font-mono text-[11px] text-neutral-500 tabular-nums shrink-0">
+                  <span className="tabular-nums text-[11px] text-neutral-500 tabular-nums shrink-0">
                     E:{m.erythema} · P:{m.pigmentVariance} · S:{m.sebumShine}
                   </span>
                 </div>

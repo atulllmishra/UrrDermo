@@ -26,7 +26,6 @@ export function ClinicalAssessmentView({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-neutral-200">
         <div>
           <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
@@ -35,7 +34,7 @@ export function ClinicalAssessmentView({
           <h2 className="text-xl font-medium tracking-tight text-neutral-900 mt-1">
             Dermatological Assessment & Safety Clearance
           </h2>
-          <p className="text-xs font-mono text-neutral-500 mt-1">
+          <p className="text-xs tabular-nums text-neutral-500 mt-1">
             {assessment.id} · {assessment.aiNarrativeModel}
           </p>
         </div>
@@ -62,7 +61,6 @@ export function ClinicalAssessmentView({
         </div>
       </div>
 
-      {/* Triage Status Banner */}
       <div
         className={`rounded-lg border p-4 flex items-start gap-3 ${
           isUrgent
@@ -82,7 +80,7 @@ export function ClinicalAssessmentView({
             <span className="text-xs font-semibold uppercase tracking-[0.06em] text-neutral-900">
               {assessment.triageStatus.replace(/_/g, " ")}
             </span>
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-neutral-200 text-neutral-700">
+            <span className="tabular-nums text-[11px] px-2 py-0.5 rounded bg-white border border-neutral-200 text-neutral-700">
               Rx ID: {prescription.rxId}
             </span>
           </div>
@@ -92,7 +90,6 @@ export function ClinicalAssessmentView({
         </div>
       </div>
 
-      {/* Primary Impression + 4-Axis Telemetry */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-4">
           <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-4">
@@ -106,10 +103,10 @@ export function ClinicalAssessmentView({
                 </h3>
               </div>
               <div className="text-right shrink-0">
-                <div className="font-mono text-xs text-neutral-500">
+                <div className="tabular-nums text-xs text-neutral-500">
                   ICD-10 {assessment.primaryCondition.icdCode}
                 </div>
-                <div className="font-mono text-sm font-semibold text-neutral-900 mt-0.5 tabular-nums">
+                <div className="tabular-nums text-sm font-semibold text-neutral-900 mt-0.5 tabular-nums">
                   {assessment.primaryCondition.confidence}% match
                 </div>
               </div>
@@ -151,7 +148,7 @@ export function ClinicalAssessmentView({
                         <span className="text-xs font-medium text-neutral-900">
                           {sec.name}
                         </span>
-                        <span className="font-mono text-[11px] text-neutral-500 tabular-nums shrink-0">
+                        <span className="tabular-nums text-[11px] text-neutral-500 tabular-nums shrink-0">
                           {sec.confidence}%
                         </span>
                       </div>
@@ -165,7 +162,6 @@ export function ClinicalAssessmentView({
             )}
           </div>
 
-          {/* Zone Breakdown */}
           <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-3">
             <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
               Anatomical Zone Telemetry
@@ -185,11 +181,11 @@ export function ClinicalAssessmentView({
                       <span className="font-medium text-neutral-900">
                         {zf.label}
                       </span>
-                      <div className="text-[11px] text-neutral-500 mt-0.5 font-mono">
+                      <div className="text-[11px] text-neutral-500 mt-0.5 tabular-nums">
                         {zf.finding}
                       </div>
                     </div>
-                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded border border-neutral-200 bg-neutral-50 text-neutral-700 shrink-0">
+                    <span className="tabular-nums text-[10px] uppercase px-2 py-0.5 rounded border border-neutral-200 bg-neutral-50 text-neutral-700 shrink-0">
                       {zf.intensity}
                     </span>
                   </div>
@@ -199,7 +195,6 @@ export function ClinicalAssessmentView({
           </div>
         </div>
 
-        {/* Right: Axis Scorecard & Safety Audit */}
         <div className="lg:col-span-5 space-y-4">
           <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-4">
             <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3">
@@ -207,7 +202,7 @@ export function ClinicalAssessmentView({
                 <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
                   Composite Skin Health Index
                 </div>
-                <div className="text-3xl font-semibold tracking-tight text-neutral-900 font-mono tabular-nums mt-1">
+                <div className="text-3xl font-semibold tracking-tight text-neutral-900 tabular-nums mt-1">
                   {assessment.axisScores.overallSkinHealth}
                   <span className="text-sm font-normal text-neutral-400">
                     /100
@@ -241,7 +236,7 @@ export function ClinicalAssessmentView({
                 <div key={axis.label} className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="text-neutral-700">{axis.label}</span>
-                    <span className="font-mono text-neutral-900 tabular-nums">
+                    <span className="tabular-nums text-neutral-900 tabular-nums">
                       {axis.value}/100
                     </span>
                   </div>
@@ -256,7 +251,6 @@ export function ClinicalAssessmentView({
             </div>
           </div>
 
-          {/* Safety Audit Log */}
           <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-3">
             <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
               Clinical Safety & Contraindication Audit
@@ -272,7 +266,7 @@ export function ClinicalAssessmentView({
                       {entry.rule}
                     </span>
                     <span
-                      className={`font-mono text-[10px] px-1.5 py-0.5 rounded border uppercase ${
+                      className={`tabular-nums text-[10px] px-1.5 py-0.5 rounded border uppercase ${
                         entry.status === "urgent_escalation"
                           ? "bg-neutral-900 text-white border-neutral-900"
                           : entry.status === "excluded_contraindication"
@@ -291,7 +285,6 @@ export function ClinicalAssessmentView({
             </div>
           </div>
 
-          {/* Patient Guidance & Extracted Trace */}
           <div className="border border-neutral-200 rounded-lg bg-white p-5 space-y-3">
             <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
               Clinical Adherence Notes
@@ -309,7 +302,7 @@ export function ClinicalAssessmentView({
                 {assessment.extractedSignalsSummary.map((sig) => (
                   <div
                     key={sig}
-                    className="font-mono text-[10px] text-neutral-500"
+                    className="tabular-nums text-[10px] text-neutral-500"
                   >
                     • {sig}
                   </div>

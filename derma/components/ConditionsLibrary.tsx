@@ -83,7 +83,6 @@ export function ConditionsLibrary({
         </div>
       </div>
 
-      {/* Search bar */}
       <div className="flex items-center gap-2">
         <input
           type="search"
@@ -94,7 +93,7 @@ export function ConditionsLibrary({
               ? "Search conditions, ICD codes, rosacea, melasma, azelaic..."
               : "Search actives: tretinoin, adapalene, azelaic, niacinamide..."
           }
-          className="w-full rounded-md border border-neutral-200 bg-white px-3.5 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+          className="w-full rounded-md border border-neutral-200 bg-white px-3.5 py-2 text-base sm:text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
         />
       </div>
 
@@ -108,7 +107,7 @@ export function ConditionsLibrary({
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+                    <div className="text-[10px] tabular-nums uppercase tracking-wider text-neutral-500">
                       {cond.category} · ICD {cond.icdCode}
                     </div>
                     <h3 className="text-sm font-semibold text-neutral-900 mt-0.5">
@@ -138,7 +137,7 @@ export function ConditionsLibrary({
                     <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
                       First-Line Protocol
                     </span>
-                    <div className="font-mono text-neutral-800 mt-0.5">
+                    <div className="tabular-nums text-neutral-800 mt-0.5">
                       {cond.firstLineActives.join(" · ")}
                     </div>
                   </div>
@@ -165,51 +164,85 @@ export function ConditionsLibrary({
           ))}
         </div>
       ) : (
-        <div className="overflow-x-auto border border-neutral-200 rounded-lg bg-white">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-neutral-50 border-b border-neutral-200 text-[10px] uppercase tracking-wider text-neutral-500">
-              <tr>
-                <th className="px-4 py-3">Active Molecule</th>
-                <th className="px-4 py-3">Pharmacologic Class</th>
-                <th className="px-4 py-3 font-mono">Concentration</th>
-                <th className="px-4 py-3">Clinical Targets</th>
-                <th className="px-4 py-3">Pregnancy</th>
-                <th className="px-4 py-3">Key Incompatibilities</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-200">
-              {filteredActives.map((act) => (
-                <tr key={act.name}>
-                  <td className="px-4 py-3 font-semibold text-neutral-900">
-                    <div>{act.name}</div>
-                    <div className="text-[10px] font-mono text-neutral-400 font-normal">
-                      Tier {act.evidenceGrade}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-neutral-600">{act.classLabel}</td>
-                  <td className="px-4 py-3 font-mono text-neutral-900">
-                    {act.typicalConc}
-                  </td>
-                  <td className="px-4 py-3 text-neutral-700">{act.targets}</td>
-                  <td className="px-4 py-3 font-mono">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] border ${
-                        act.pregnancySafe
-                          ? "bg-white border-neutral-300 text-neutral-900"
-                          : "bg-neutral-900 border-neutral-900 text-white"
-                      }`}
-                    >
-                      {act.pregnancySafe ? "SAFE" : "AVOID"}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-neutral-600">
-                    {act.conflictWith.join("; ")}
-                  </td>
+        <>
+          <div className="md:hidden space-y-3">
+            {filteredActives.map((act) => (
+              <div
+                key={`m-${act.name}`}
+                className="border border-neutral-200 rounded-lg bg-white p-4 space-y-2 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-semibold text-neutral-900">{act.name}</div>
+                    <div className="text-[11px] text-neutral-500">{act.classLabel}</div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 rounded text-[10px] border shrink-0 ${
+                      act.pregnancySafe
+                        ? "bg-white border-neutral-300 text-neutral-900"
+                        : "bg-neutral-900 border-neutral-900 text-white"
+                    }`}
+                  >
+                    {act.pregnancySafe ? "PREG SAFE" : "AVOID PREG"}
+                  </span>
+                </div>
+                <div className="text-[11px] text-neutral-800 font-medium">
+                  Conc: {act.typicalConc} · Tier {act.evidenceGrade}
+                </div>
+                <div className="text-neutral-700">{act.targets}</div>
+                <div className="text-[11px] text-neutral-500 pt-1 border-t border-neutral-100">
+                  Avoid stacking: {act.conflictWith.join("; ")}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto border border-neutral-200 rounded-lg bg-white">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-neutral-50 border-b border-neutral-200 text-[10px] uppercase tracking-wider text-neutral-500">
+                <tr>
+                  <th className="px-4 py-3">Active Molecule</th>
+                  <th className="px-4 py-3">Pharmacologic Class</th>
+                  <th className="px-4 py-3">Concentration</th>
+                  <th className="px-4 py-3">Clinical Targets</th>
+                  <th className="px-4 py-3">Pregnancy</th>
+                  <th className="px-4 py-3">Key Incompatibilities</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-neutral-200">
+                {filteredActives.map((act) => (
+                  <tr key={act.name}>
+                    <td className="px-4 py-3 font-semibold text-neutral-900">
+                      <div>{act.name}</div>
+                      <div className="text-[10px] text-neutral-400 font-normal">
+                        Tier {act.evidenceGrade}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-neutral-600">{act.classLabel}</td>
+                    <td className="px-4 py-3 text-neutral-900">
+                      {act.typicalConc}
+                    </td>
+                    <td className="px-4 py-3 text-neutral-700">{act.targets}</td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] border ${
+                          act.pregnancySafe
+                            ? "bg-white border-neutral-300 text-neutral-900"
+                            : "bg-neutral-900 border-neutral-900 text-white"
+                        }`}
+                      >
+                        {act.pregnancySafe ? "SAFE" : "AVOID"}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-neutral-600">
+                      {act.conflictWith.join("; ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   );

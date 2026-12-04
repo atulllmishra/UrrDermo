@@ -97,7 +97,6 @@ function analyzeBox(
   let skinCount = 0;
   let totalCount = 0;
 
-  // First pass: skin mask detection
   for (let y = yStart; y <= yEnd; y++) {
     for (let x = xStart; x <= xEnd; x++) {
       const idx = (y * width + x) * 4;
@@ -126,11 +125,9 @@ function analyzeBox(
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       luminances.push(lum);
 
-      // Normalized red-green erythema differential
       const rgDiff = clamp(((r - g) / (r + g + 1)) * 220, 0, 100);
       erythemaSum += rgDiff;
 
-      // High-luminance, low-saturation specular shine
       const maxC = Math.max(r, g, b);
       const minC = Math.min(r, g, b);
       const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
@@ -138,7 +135,6 @@ function analyzeBox(
         specularCount++;
       }
 
-      // Local edge gradient & Laplacian for texture/sharpness
       const idxRight = (y * width + (x + 1)) * 4;
       const idxDown = ((y + 1) * width + x) * 4;
       const idxLeft = (y * width + (x - 1)) * 4;
@@ -303,7 +299,6 @@ export function renderDiagnosticOverlay(
             px[i + 1] = clamp(baseGrey + 12, 0, 255);
             px[i + 2] = clamp(baseGrey + 12, 0, 255);
           } else {
-            // High-contrast monochrome melanin/luminance variance map
             const contrast = clamp((lum - 128) * 1.45 + 128, 0, 255);
             px[i] = contrast;
             px[i + 1] = contrast;
@@ -317,13 +312,12 @@ export function renderDiagnosticOverlay(
         ctx.strokeStyle = "rgba(23, 23, 23, 0.55)";
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 3]);
-        // Central facial alignment ellipse
         ctx.beginPath();
         ctx.ellipse(w * 0.5, h * 0.5, w * 0.29, h * 0.37, 0, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.font = "10px monospace";
+        ctx.font = '10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         ctx.fillStyle = "rgba(23, 23, 23, 0.85)";
         for (const box of ZONE_BOXES) {
           const bx = box.x0 * w;
@@ -359,7 +353,6 @@ export function createDemoClinicalPortraitUrl(palette: {
   ctx.fillStyle = "#f5f5f5";
   ctx.fillRect(0, 0, 480, 560);
 
-  // Subtle clinical measurement grid
   ctx.strokeStyle = "#e5e5e5";
   ctx.lineWidth = 1;
   for (let i = 40; i < 480; i += 40) {
@@ -375,13 +368,11 @@ export function createDemoClinicalPortraitUrl(palette: {
     ctx.stroke();
   }
 
-  // Facial silhouette
   ctx.fillStyle = palette.base;
   ctx.beginPath();
   ctx.ellipse(240, 275, 135, 178, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Soft malar erythema / pigment zones
   ctx.globalAlpha = 0.35;
   ctx.fillStyle = palette.blush;
   ctx.beginPath();
@@ -391,7 +382,6 @@ export function createDemoClinicalPortraitUrl(palette: {
   ctx.ellipse(315, 295, 38, 28, 0.15, 0, Math.PI * 2);
   ctx.fill();
 
-  // Focal texture spots for telemetry realism
   ctx.globalAlpha = 0.55;
   ctx.fillStyle = palette.spot;
   const markers = [
@@ -410,7 +400,6 @@ export function createDemoClinicalPortraitUrl(palette: {
   }
   ctx.globalAlpha = 1;
 
-  // Minimal anatomical wireframe lines
   ctx.strokeStyle = "rgba(23,23,23,0.22)";
   ctx.lineWidth = 1.2;
   ctx.beginPath();

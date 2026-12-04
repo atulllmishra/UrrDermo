@@ -123,7 +123,6 @@ export function ClinicalIntake({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-neutral-200">
         <div>
           <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
@@ -167,7 +166,6 @@ export function ClinicalIntake({
         </div>
       )}
 
-      {/* Section A: Free-Text Symptom Description + Live NLP Extractor */}
       <section className="border border-neutral-200 rounded-lg bg-white p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -195,10 +193,9 @@ export function ClinicalIntake({
           value={intake.description}
           onChange={(e) => onChange({ ...intake, description: e.target.value })}
           placeholder="Example: Painful deep bumps along my jawline before my period, lingering flat red marks on cheeks, forehead gets oily by noon, and salicylic acid stings..."
-          className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors"
+          className="w-full rounded-md border border-neutral-200 bg-neutral-50/50 px-3.5 py-2.5 text-base sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors"
         />
 
-        {/* Real-time NLP Extraction Display */}
         <div className="border-t border-neutral-200 pt-3">
           <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500 mb-2">
             Real-Time Extracted Clinical Signals
@@ -217,7 +214,7 @@ export function ClinicalIntake({
               {nlp.matchedMorphologies.map((m) => (
                 <span
                   key={m.category}
-                  className="px-2 py-1 rounded bg-neutral-900 text-white text-[11px] font-mono"
+                  className="px-2 py-1 rounded bg-neutral-900 text-white text-[11px] tabular-nums"
                 >
                   Morphology: {m.label}
                 </span>
@@ -225,7 +222,7 @@ export function ClinicalIntake({
               {nlp.matchedZones.map((z) => (
                 <span
                   key={z.zone}
-                  className="px-2 py-1 rounded bg-neutral-100 border border-neutral-300 text-neutral-800 text-[11px] font-mono"
+                  className="px-2 py-1 rounded bg-neutral-100 border border-neutral-300 text-neutral-800 text-[11px] tabular-nums"
                 >
                   Zone: {z.zone.replace("_", " ")}
                 </span>
@@ -260,7 +257,6 @@ export function ClinicalIntake({
         </div>
       </section>
 
-      {/* Section B: Interactive Anatomical Face Mapping */}
       <section className="border border-neutral-200 rounded-lg bg-white p-5 space-y-4">
         <div>
           <h3 className="text-sm font-medium text-neutral-900">
@@ -278,7 +274,6 @@ export function ClinicalIntake({
         />
       </section>
 
-      {/* Section C: Structured Concerns, Severity & Chronology */}
       <section className="border border-neutral-200 rounded-lg bg-white p-5 space-y-5">
         <div>
           <h3 className="text-sm font-medium text-neutral-900">
@@ -305,7 +300,7 @@ export function ClinicalIntake({
                   {active && <CheckIcon className="w-3.5 h-3.5 shrink-0" />}
                 </div>
                 <div
-                  className={`text-[10px] font-mono mt-0.5 ${
+                  className={`text-[10px] tabular-nums mt-0.5 ${
                     active ? "text-neutral-300" : "text-neutral-400"
                   }`}
                 >
@@ -329,7 +324,7 @@ export function ClinicalIntake({
                   lesionCount: e.target.value as LesionCountBand,
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="0-5">0–5 lesions (Minimal / Macular)</option>
               <option value="6-15">6–15 lesions (Mild–Moderate)</option>
@@ -349,7 +344,7 @@ export function ClinicalIntake({
                   duration: e.target.value as DurationBand,
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="under_2_weeks">Under 2 weeks (Acute)</option>
               <option value="2_to_8_weeks">2–8 weeks (Subacute)</option>
@@ -369,7 +364,7 @@ export function ClinicalIntake({
                   onsetPattern: e.target.value as OnsetPattern,
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="sudden_flare">Sudden onset / Trigger flare</option>
               <option value="gradual_progression">Gradual progression</option>
@@ -379,7 +374,6 @@ export function ClinicalIntake({
           </div>
         </div>
 
-        {/* Symptom Severity Sliders */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-neutral-200">
           {(
             [
@@ -392,7 +386,7 @@ export function ClinicalIntake({
             <div key={key} className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-neutral-700 font-medium">{label}</span>
-                <span className="font-mono text-neutral-900 tabular-nums">
+                <span className="tabular-nums text-neutral-900 tabular-nums">
                   {intake.symptoms[key]}/10
                 </span>
               </div>
@@ -417,7 +411,6 @@ export function ClinicalIntake({
         </div>
       </section>
 
-      {/* Section D: Patient Identification, Phototype & Current Regimen Audit */}
       <section className="border border-neutral-200 rounded-lg bg-white p-5 space-y-5">
         <div>
           <h3 className="text-sm font-medium text-neutral-900">
@@ -451,7 +444,7 @@ export function ClinicalIntake({
                 });
               }}
               placeholder="e.g. Aarohi Mehta"
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             />
           </div>
           <div>
@@ -466,7 +459,7 @@ export function ClinicalIntake({
                 onChange({ ...intake, exactAge: e.target.value.replace(/[^0-9]/g, "") })
               }
               placeholder="e.g. 28"
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs font-mono text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs tabular-nums text-neutral-900 focus:outline-none focus:border-neutral-900"
             />
           </div>
           <div>
@@ -481,7 +474,7 @@ export function ClinicalIntake({
                   biologicalSex: e.target.value as ClinicalIntakeData["biologicalSex"],
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="female">Female</option>
               <option value="male">Male</option>
@@ -502,7 +495,7 @@ export function ClinicalIntake({
                 onChange({ ...intake, patientContact: e.target.value })
               }
               placeholder="patient@email.com"
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             />
           </div>
           <div>
@@ -517,7 +510,7 @@ export function ClinicalIntake({
                   ageGroup: e.target.value as ClinicalIntakeData["ageGroup"],
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="13-17">13–17</option>
               <option value="18-24">18–24</option>
@@ -536,7 +529,7 @@ export function ClinicalIntake({
               onChange={(e) =>
                 onChange({ ...intake, skinType: e.target.value as SkinType })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="oily">Oily</option>
               <option value="combination">Combination</option>
@@ -557,7 +550,7 @@ export function ClinicalIntake({
                   barrierStatus: e.target.value as BarrierStatus,
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="intact">Intact (Tolerates actives)</option>
               <option value="sensitized">Mildly Sensitized</option>
@@ -576,7 +569,7 @@ export function ClinicalIntake({
                   fitzpatrick: e.target.value as FitzpatrickType,
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               {(Object.keys(FITZPATRICK_INFO) as FitzpatrickType[]).map((ft) => (
                 <option key={ft} value={ft}>
@@ -587,7 +580,6 @@ export function ClinicalIntake({
           </div>
         </div>
 
-        {/* Current Actives */}
         <div className="pt-2 border-t border-neutral-200 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500">
@@ -627,7 +619,6 @@ export function ClinicalIntake({
         </div>
       </section>
 
-      {/* Section E: Safety, Contraindications & Lifestyle */}
       <section className="border border-neutral-200 rounded-lg bg-white p-5 space-y-5">
         <div>
           <h3 className="text-sm font-medium text-neutral-900">
@@ -733,7 +724,7 @@ export function ClinicalIntake({
                   },
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="low">Low (&lt;30 min/day)</option>
               <option value="moderate">Moderate (30–90 min/day)</option>
@@ -755,7 +746,7 @@ export function ClinicalIntake({
                   },
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="temperate">Temperate</option>
               <option value="humid">Hot / Humid</option>
@@ -777,7 +768,7 @@ export function ClinicalIntake({
                   },
                 })
               }
-              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+              className="w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-base sm:text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
             >
               <option value="<6h">&lt; 6 hours</option>
               <option value="6-7h">6–7 hours</option>
@@ -787,7 +778,7 @@ export function ClinicalIntake({
           <div>
             <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500 mb-1.5">
               <span>Stress Index</span>
-              <span className="font-mono text-neutral-900">
+              <span className="tabular-nums text-neutral-900">
                 {intake.lifestyle.stressLevel}/5
               </span>
             </div>
@@ -811,12 +802,11 @@ export function ClinicalIntake({
         </div>
       </section>
 
-      {/* Bottom Submit Action */}
-      <div className="flex items-center justify-between pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="px-4 py-2.5 text-xs font-medium rounded-md border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
+          className="min-h-[40px] px-4 py-2.5 text-xs font-medium rounded-md border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
         >
           Back to Optical Scan
         </button>
@@ -824,7 +814,7 @@ export function ClinicalIntake({
           type="button"
           disabled={submitting}
           onClick={onSubmit}
-          className="px-5 py-2.5 text-xs font-medium rounded-md bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-50 inline-flex items-center gap-2"
+          className="min-h-[40px] px-5 py-2.5 text-xs font-medium rounded-md bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-50 inline-flex items-center justify-center gap-2"
         >
           <span>
             {submitting

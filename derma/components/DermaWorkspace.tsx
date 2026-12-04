@@ -302,26 +302,27 @@ export function DermaWorkspace() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-neutral-900">
-      {/* Top Minimal Clinical Navigation */}
       <header className="print:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-neutral-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded border border-neutral-900 bg-neutral-900 text-white flex items-center justify-center font-mono text-xs font-semibold">
-              U
-            </div>
-            <div className="leading-none">
-              <span className="text-sm font-semibold tracking-tight text-neutral-900">
-                UrrDermo
-              </span>
-              <span className="hidden sm:inline-block ml-2 text-[11px] font-mono text-neutral-400">
-                CLINICAL AI DERMATOLOGY
-              </span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-14 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded border border-neutral-900 bg-neutral-900 text-white flex items-center justify-center text-xs font-semibold">
+                U
+              </div>
+              <div className="leading-none">
+                <span className="text-sm font-semibold tracking-tight text-neutral-900">
+                  UrrDermo
+                </span>
+                <span className="hidden sm:inline-block ml-2 text-[11px] font-medium tracking-wider text-neutral-400">
+                  CLINICAL AI DERMATOLOGY
+                </span>
+              </div>
             </div>
           </div>
 
           <nav
             aria-label="Primary Derma Modules"
-            className="flex items-center gap-1 overflow-x-auto"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 -mx-1 px-1"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -331,7 +332,7 @@ export function DermaWorkspace() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors inline-flex items-center gap-1.5 shrink-0 ${
+                  className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors inline-flex items-center gap-1.5 shrink-0 ${
                     active
                       ? "bg-neutral-900 text-white"
                       : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
@@ -346,11 +347,9 @@ export function DermaWorkspace() {
         </div>
       </header>
 
-      {/* Main Content Container */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {activeTab === "consultation" && (
           <div className="space-y-6">
-            {/* Minimal Horizontal Stepper */}
             <div className="print:hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
               {CONSULT_STEPS.map((s) => {
                 const isCurrent = step === s.id;
@@ -369,7 +368,7 @@ export function DermaWorkspace() {
                           : "border-neutral-200 bg-neutral-50/60 text-neutral-400 cursor-not-allowed"
                     }`}
                   >
-                    <div className="font-mono text-[10px] tracking-wider opacity-70">
+                    <div className="text-[10px] tracking-wider opacity-70 tabular-nums">
                       STEP {s.number}
                     </div>
                     <div className="text-xs font-medium mt-0.5">{s.label}</div>
@@ -448,14 +447,13 @@ export function DermaWorkspace() {
         )}
       </main>
 
-      {/* Quiet Clinical Disclaimer Footer */}
       <footer className="print:hidden border-t border-neutral-200 bg-white mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-neutral-500">
           <div>
             UrrDermo Clinical Protocol · Structured optical telemetry, NLP
             extraction & SHA-256 verified dermatology triage.
           </div>
-          <div className="font-mono text-[10px] text-neutral-400">
+          <div className="text-[11px] text-neutral-400">
             Clinical decision support only — consult a licensed dermatologist for
             in-person biopsy, oral isotretinoin, or urgent care.
           </div>
